@@ -1,0 +1,33 @@
+:root{
+  --bg:#fafafa;
+  --card:#ffffff;
+  --muted:#666;
+  --accent:#1e88e5;
+  --gap:12px;
+  --radius:12px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system,Arial;}
+#app{display:flex;height:100vh;gap:var(--gap);padding:16px}
+#left{width:320px;display:flex;flex-direction:column;gap:12px}
+#right{flex:1;display:flex;align-items:center;justify-content:center}
+.file-drop{display:flex;align-items:center;justify-content:center;height:120px;border-radius:12px;background:linear-gradient(180deg,#fff,#f3f6fb);border:1px dashed #ddd;color:var(--muted);position:relative;cursor:pointer;overflow:hidden}
+.file-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#drop-text{padding:10px;text-align:center}
+.controls{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 3px 8px rgba(20,20,20,0.05);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:8px}
+.row label{width:90px;font-size:14px;color:var(--muted)}
+select,input[type="range"]{flex:1}
+input[type="range"]{height:36px}
+button{flex:1;padding:10px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:600;min-height:44px}
+button#reset{background:#ef5350}
+button#shuffle{background:#ffa726}
+button#download{background:#2e7d32}
+.small{font-size:12px;color:var(--muted)}
+#canvas{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 6px 18px rgba(20,20,20,0.08);background:#eee}
+@media (max-width:760px){
+  #app{flex-direction:column;padding:10px}
+  #left{width:100%;order:2}
+  #right{order:1;height:60vh}
+}

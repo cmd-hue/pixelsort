@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>K-Pixel - Image Pixel Sorter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="left">
+      <label class="file-drop" id="drop">
+        <input type="file" id="file" accept="image/*" />
+        <div id="drop-text">Tap to choose or drop an image</div>
+      </label>
+
+      <div class="controls">
+        <div class="row">
+          <label>Metric</label>
+          <select id="metric">
+            <option value="brightness">Brightness (value)</option>
+            <option value="hue">Hue</option>
+            <option value="saturation">Saturation</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Mode</label>
+          <select id="mode">
+            <option value="global">Global (all pixels)</option>
+            <option value="rows">Per row</option>
+            <option value="columns">Per column</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Block size</label>
+          <input id="blockSize" type="range" min="1" max="20" value="1" />
+          <div class="small" id="blockVal">1</div>
+        </div>
+
+        <div class="row">
+          <button id="applyBtn">Apply Sort</button>
+          <button id="shuffle">Shuffle</button>
+        </div>
+
+        <div class="row">
+          <button id="reset">Reset</button>
+          <button id="download">Download PNG</button>
+        </div>
+
+        <div class="row small">Tip: Use Block size to group pixels (1 = single pixels). Per-row/column keeps structure.</div>
+      </div>
+    </div>
+
+    <div id="right">
+      <canvas id="canvas" width="800" height="600"></canvas>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
